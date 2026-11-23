@@ -26,7 +26,7 @@ Assembly name: `GDF.Analytics`
 Add this dependency to `Packages/manifest.json`:
 
 ```json
-"com.gdf.analytics": "https://github.com/AlexPyriel/Analytics.git#v2.0.0"
+"com.gdf.analytics": "https://github.com/AlexPyriel/Analytics.git#v2.0.1"
 ```
 
 For development tracking (not recommended for production), use `#main` instead of a tag.
@@ -34,7 +34,7 @@ For development tracking (not recommended for production), use `#main` instead o
 You can also install it from Unity Package Manager:
 
 - `Window -> Package Manager -> + -> Add package from git URL...`
-- `https://github.com/AlexPyriel/Analytics.git#v2.0.0`
+- `https://github.com/AlexPyriel/Analytics.git#v2.0.1`
 
 ## Usage
 
@@ -80,31 +80,51 @@ _analytics.TrackError("checkout_sdk_timeout");
 
 ### 4. Author a vendor backend
 
-Implement `IAnalyticsBackend` once per vendor. Minimal GameAnalytics shim:
+Implement `IAnalyticsBackend` once per vendor. Minimal GameAnalytics shim, checked against the GameAnalytics
+Unity SDK (`GameAnalyticsSDK` namespace):
 
 ```csharp
+using System.Collections.Generic;
+using GameAnalyticsSDK;
 using GDF.Analytics;
+using UnityEngine;
 
 public sealed class GameAnalyticsBackend : IAnalyticsBackend
 {
     public string Name => "GameAnalytics";
 
-    public void Init() => GameAnalyticsSDK.GameAnalytics.Initialize();
+    public void Init() => GameAnalytics.Initialize();
 
-    public void TrackInfo(string eventName, IReadOnlyList<string> _ = null, IReadOnlyList<string> __ = null)
-        => GameAnalyticsSDK.GameAnalytics.NewDesignEvent(eventName);
+    public void TrackInfo(string eventName, IReadOnlyList<string> paramNames = null, IReadOnlyList<string> paramValues = null)
+        => GameAnalytics.NewDesignEvent(eventName);
 
     public void TrackError(string error)
-        => GameAnalyticsSDK.GameAnalytics.NewErrorEvent(GAErrorSeverity.Warning, error);
+        => GameAnalytics.NewErrorEvent(GAErrorSeverity.Warning, error);
 
-    public void TrackProgression(EAnalyticsProgressionStatus status, string p01, string p02 = null)
-        => GameAnalyticsSDK.GameAnalytics.NewProgressionEvent((GAProgressionStatus)status, p01, p02);
+    public void TrackProgression(EAnalyticsProgressionStatus status, string progression01, string progression02 = null)
+    {
+        if (progression02 == null)
+            GameAnalytics.NewProgressionEvent(ToGameAnalytics(status), progression01);
+        else
+            GameAnalytics.NewProgressionEvent(ToGameAnalytics(status), progression01, progression02);
+    }
 
+    // Amount in cents. Round: 4.99f * 100 is 498.99997f, and a cast would drop a cent.
     public void TrackPurchaseRevenue(string currency, float price)
-        => GameAnalyticsSDK.GameAnalytics.NewBusinessEventIAP(currency, (int)(price * 100), "iap", "receipt", null, null);
+        => GameAnalytics.NewBusinessEvent(currency, Mathf.RoundToInt(price * 100f), "iap", "item", "shop");
 
+    // GameAnalytics ad events carry no revenue amount; this records the impression only.
     public void TrackAdsRevenue(string currency, float price)
-        => GameAnalyticsSDK.GameAnalytics.NewAdEvent(GAAdAction.Show, GAAdType.RewardedVideo, "network", "placement");
+        => GameAnalytics.NewAdEvent(GAAdAction.Show, GAAdType.RewardedVideo, "network", "placement");
+
+    // Map by name, never by cast: GAProgressionStatus starts with Undefined = 0, so a cast shifts every value.
+    private static GAProgressionStatus ToGameAnalytics(EAnalyticsProgressionStatus status) => status switch
+    {
+        EAnalyticsProgressionStatus.Start => GAProgressionStatus.Start,
+        EAnalyticsProgressionStatus.Complete => GAProgressionStatus.Complete,
+        EAnalyticsProgressionStatus.Fail => GAProgressionStatus.Fail,
+        _ => GAProgressionStatus.Undefined,
+    };
 }
 ```
 

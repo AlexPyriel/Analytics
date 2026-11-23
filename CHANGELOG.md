@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.1] - 2026-11-23
+
+### Fixed
+
+- README GameAnalytics example: progression statuses map by name instead of a cast that shifted them, purchase amounts
+  round to cents instead of dropping one, and the calls match the current GameAnalytics Unity SDK.
+
 ## [2.0.0] - 2026-11-06
 
 Breaking release for projects on Zenject or Reflex. VContainer projects upgrade with no code changes.
