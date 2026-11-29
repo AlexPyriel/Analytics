@@ -6,6 +6,8 @@
 
 - README GameAnalytics example: progression statuses map by name instead of a cast that shifted them, purchase amounts
   round to cents instead of dropping one, and the calls match the current GameAnalytics Unity SDK.
+- The services start under Medium and High managed code stripping: their constructors are marked `[Preserve]`,
+  so VContainer can still create them after the Unity linker runs.
 
 ## [2.0.0] - 2026-11-06
 

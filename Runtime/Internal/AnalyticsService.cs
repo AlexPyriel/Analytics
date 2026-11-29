@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Scripting;
 
 namespace GDF.Analytics.Internal
 {
@@ -15,6 +16,7 @@ namespace GDF.Analytics.Internal
 
         /// <summary>Creates the facade over the given backends; events fan out to each of them in order.</summary>
         /// <param name="backends">Vendor backends; register at least <see cref="DebugAnalyticsBackend"/> when none are configured.</param>
+        [Preserve]
         public AnalyticsService(IReadOnlyList<IAnalyticsBackend> backends)
         {
             _backends = backends ?? throw new ArgumentNullException(nameof(backends));
