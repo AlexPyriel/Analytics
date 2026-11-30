@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.0.2] - 2026-11-30
+
+Patch release: the 2.0.1 changelog section opens with its summary. No code changes.
+
+### Changed
+
+- The 2.0.1 section of this changelog starts with a one-line summary of that release.
+- README install examples point to the patch tags.
+
 ## [2.0.1] - 2026-11-29
 
 Patch release: the services start in builds with managed code stripping, and the README GameAnalytics example is

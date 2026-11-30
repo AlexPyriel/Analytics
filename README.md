@@ -26,7 +26,7 @@ Assembly name: `GDF.Analytics`
 Add this dependency to `Packages/manifest.json`:
 
 ```json
-"com.gdf.analytics": "https://github.com/AlexPyriel/Analytics.git#v2.0.1"
+"com.gdf.analytics": "https://github.com/AlexPyriel/Analytics.git#v2.0.2"
 ```
 
 For development tracking (not recommended for production), use `#main` instead of a tag.
@@ -34,7 +34,7 @@ For development tracking (not recommended for production), use `#main` instead o
 You can also install it from Unity Package Manager:
 
 - `Window -> Package Manager -> + -> Add package from git URL...`
-- `https://github.com/AlexPyriel/Analytics.git#v2.0.1`
+- `https://github.com/AlexPyriel/Analytics.git#v2.0.2`
 
 ## Usage
 

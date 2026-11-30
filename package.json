@@ -1,6 +1,6 @@
 {
   "name": "com.gdf.analytics",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "displayName": "GDF Analytics",
   "description": "Vendor-agnostic analytics facade for Unity. Composite dispatch across pluggable backends (GameAnalytics, Firebase, PlayFab, custom). Design events, errors, progression, purchase revenue, ad revenue. VContainer installer; plain public types for other DI containers.",
   "unity": "6000.0",
