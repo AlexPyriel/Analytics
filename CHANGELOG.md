@@ -2,6 +2,9 @@
 
 ## [2.0.1] - 2026-11-29
 
+Patch release: the services start in builds with managed code stripping, and the README GameAnalytics example is
+corrected.
+
 ### Fixed
 
 - README GameAnalytics example: progression statuses map by name instead of a cast that shifted them, purchase amounts
